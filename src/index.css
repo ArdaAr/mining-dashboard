@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  /* This line is crucial! It tells daisyUI to include these themes in the build */
+  themes: light, dim;
+}
+
+:root {
+  /* This ensures the 'currentColor' in SVG maps to the theme's text color */
+  --chart-grid: oklch(var(--bc) / 0.1);
+  --chart-text: oklch(var(--bc) / 0.5);
+  --chart-tooltip-bg: oklch(var(--b3) / 0.9);
+}
+
+/* Custom scrollbar that adapts to theme colors */
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: oklch(var(--p) / 0.3);
+}
+
+/* Optional: Add a smooth transition for the background and text colors */
+@layer base {
+  html, body {
+    @apply transition-colors duration-300;
+  }
+}
+
+.mining-bg {
+  background-color: #0f172a; /* Deep slate */
+  background-image: url("data:image/svg+xml,..."); /* Topographic pattern */
+  background-attachment: fixed;
+}
+
+@layer base {
+  body {
+    /* A deep navy/slate background with a subtle radial gradient */
+    background: radial-gradient(circle at 50% 50%, #1e293b 0%, #0f172a 100%);
+    background-attachment: fixed;
+    position: relative;
+    color: #e2e8f0;
+  }
+
+  /* Add a subtle technical grid overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+      linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+@keyframes sweep {
+  0% { transform: translateY(-100%); opacity: 0; }
+  50% { opacity: 0.1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, #FACC15, transparent);
+  height: 2px;
+  width: 100%;
+  animation: sweep 8s linear infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    /* Moves the double-width container exactly halfway */
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  /* Set the speed: higher number = slower scroll */
+  animation: marquee 30s linear infinite;
+  display: flex;
+}
+
+/* Stops the ticker if the user wants to read a specific value */
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(400%); }
+}
+
+.summary-card-glow {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.summary-card-glow:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 10px 30px -10px rgba(250, 204, 21, 0.3); /* Primary color glow */
+  border-color: rgba(250, 204, 21, 0.5);
+}
+
+/* The vertical scanline effect */
+.scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  background: linear-gradient(to bottom, transparent, rgba(250, 204, 21, 0.1), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.summary-card-glow:hover .scanline {
+  opacity: 1;
+  animation: scan-line 2s linear infinite;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(250, 204, 21, 0.2);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(250, 204, 21, 0.5);
+}
