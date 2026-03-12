@@ -1,16 +1,63 @@
-# React + Vite
+# ⛏️ EIA Intelligence Terminal v3.2
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+(Created by Whinar Kukuh Rizky Ardana - DCOE)
 
-Currently, two official plugins are available:
+A high-performance, terminal-style analytics dashboard for monitoring energy sector commodities. This interface provides real-time telemetry and data visualization for coal production and natural gas storage metrics using the **EIA-V2-API**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+This Dashboard show data from The U.S. Energy Information Administration (https://www.eia.gov/opendata/) and the commodity to shown are COAL and GAS.
 
-## React Compiler
+This app could be accessed in this link: https://mining-dashboard-eta.vercel.app/
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Project Constraint
 
-## Expanding the ESLint configuration
+COAL Section will shows these data:
+1. Coal Production
+2. Coal Shipments
+3. Coal Reserve and Capacity
+4. Coal Consumption
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+GAS Section will shows these data:
+1. Gas Production
+2. Gas Reserve
+3. Gas Consumption
+4. Gas Storage
+
+to show an informative chart need to implement grouping or processing data from API. COAL has very big amount of data than GAS so sometimes COAL Section fetching and Displaying data little bit longer than GAS.
+
+## 📂 Project Structure
+
+```text
+src/
+├── components/          
+│   ├── EfficiencyChart.jsx   
+│   ├── GasStorageChart.jsx   
+│   ├── TelemetryHeader.jsx   
+│   └── MiningLoader.jsx     
+│   └── CommodityChart.jsx     
+│   └── DataTable.jsx     
+│   └── FilterPanel.jsx     
+│   └── GasReservesChart.jsx     
+│   └── GasStorageChart.jsx     
+│   └── GasTrendChart.jsx     
+│   └── InventoryChart.jsx     
+│   └── QualityChart.jsx     
+│   └── Sidebar.jsx     
+│   └── StateDistribution.jsx     
+│   └── SummaryCards.jsx     
+│   └── TopProducersChart.jsx     
+├── store/               
+│   ├── useDashboardStore.js   
+├── services/               
+│   ├── api.js   
+├── assets/              
+├── App.jsx              
+└── main.jsx      
+
+## 🚀 Tech Stack
+
+* **Frontend:** React.js (Vite)
+* **Styling:** Tailwind CSS + DaisyUI (Cyber/Terminal Theme)
+* **Charts:** Recharts (Customized HUD-style components)
+* **State Management:** Zustand
+* **Icons:** Lucide-React
+* **Deployment:** Vercel
